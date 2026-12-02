@@ -60,8 +60,9 @@ export function FilterBar({
               key={chip.key}
               type="button"
               onClick={chip.onClick}
+              aria-pressed={chip.selected}
               className={cn(
-                "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                "rounded-md px-2.5 py-2 text-xs font-medium transition-colors",
                 chip.selected
                   ? "bg-foreground text-foreground-inverse"
                   : "bg-surface text-foreground-secondary hover:bg-surface-raised"
@@ -97,8 +98,9 @@ export function FilterBar({
               key={chip.key}
               type="button"
               onClick={chip.onClick}
+              aria-pressed={chip.selected}
               className={cn(
-                "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                "rounded-md px-2.5 py-2 text-xs font-medium transition-colors",
                 chip.selected
                   ? "bg-foreground text-foreground-inverse"
                   : "bg-surface text-foreground-secondary hover:bg-surface-raised"
