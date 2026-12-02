@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useWardenClient } from "@/features/auth/useWardenClient";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
 import { formatUsdc } from "@/lib/format";
 
 interface RegisterAgentFormProps {
@@ -19,7 +19,7 @@ function parseUsdcInput(raw: string): bigint | null {
 }
 
 export function RegisterAgentForm({ orgId, onSuccess, onCancel }: RegisterAgentFormProps) {
-  const api = useWardenClient();
+  const api = useArcCovenClient();
 
   const [label, setLabel] = useState("");
   const [dailyCap, setDailyCap] = useState("");

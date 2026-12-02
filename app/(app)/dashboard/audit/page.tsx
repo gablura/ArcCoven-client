@@ -3,13 +3,13 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/features/auth/useAuth";
-import { useWardenClient } from "@/features/auth/useWardenClient";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
 import { FilterBar, EmptyState, LoadMoreButton } from "@/components/shared";
 import { useAuditLog, flattenAuditEvents, AuditRow } from "@/features/audit-log";
 
 export default function AuditPage() {
   const { isAuthenticated, isLoading: authLoading } = useAuth();
-  const api = useWardenClient();
+  const api = useArcCovenClient();
   const router = useRouter();
 
   const [orgId, setOrgId] = useState<string | null>(null);

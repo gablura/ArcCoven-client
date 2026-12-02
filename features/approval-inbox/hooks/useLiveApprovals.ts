@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useWardenClient } from "@/features/auth/useWardenClient";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
 import type { ApprovalItem, ApprovalsResponse } from "../types";
 
 const RECONNECT_DELAY_MS = 2000;
@@ -25,7 +25,7 @@ const RECONNECT_DELAY_MS = 2000;
 export function useLiveApprovals(initial: ApprovalsResponse | undefined): ApprovalsResponse | undefined {
   const [state, setState] = useState<ApprovalsResponse | undefined>(initial);
   const [lastServer, setLastServer] = useState<ApprovalsResponse | undefined>(initial);
-  const api = useWardenClient();
+  const api = useArcCovenClient();
 
   // Fresh server data (first load, refetch, post-mutation invalidate) wins
   // over whatever live additions were layered on the previous seed. Applied

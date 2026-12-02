@@ -2,7 +2,7 @@ const TRUST_ITEMS = [
   {
     title: "Non-custodial by design",
     description:
-      "Warden never holds agent funds. SpendGuard is an authorized spender — it pulls approved amounts directly from agent wallets. Nothing is ever pooled.",
+      "ArcCoven never holds agent funds. SpendGuard is an authorized spender — it pulls approved amounts directly from agent wallets. Nothing is ever pooled.",
   },
   {
     title: "On-chain enforcement",
@@ -25,7 +25,7 @@ export function Trust() {
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-center text-sm text-foreground-secondary sm:text-base">
           When you are governing real money, &quot;just trust us&quot; is not
-          enough. Every design decision in Warden is auditable.
+          enough. Every design decision in ArcCoven is auditable.
         </p>
 
         <div className="mt-12 grid gap-8 sm:grid-cols-3">

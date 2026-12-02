@@ -22,42 +22,39 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Warden - AI Agent Governance & Payment Control",
-    template: "%s | Warden",
+    default: "ArcCoven - AI Agent Governance & Payment Control",
+    template: "%s | ArcCoven",
   },
-  description: "Warden provides governance and visibility for AI agents that spend money autonomously. Enforce spend limits, require approvals, and maintain audit trails for agent payments on Arc blockchain.",
+  description: "ArcCoven provides governance and visibility for AI agents that spend money autonomously. Enforce spend limits, require approvals, and maintain audit trails for agent payments on Arc blockchain.",
   keywords: ["AI agents", "blockchain governance", "payment control", "Arc blockchain", "agent spending", "audit trail", "spend limits"],
-  authors: [{ name: "Warden Team" }],
-  creator: "Warden",
-  publisher: "Warden",
+  authors: [{ name: "ArcCoven" }],
+  creator: "ArcCoven",
+  publisher: "ArcCoven",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://warden.dev"),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://warden.dev",
-    siteName: "Warden",
-    title: "Warden - AI Agent Governance & Payment Control",
+    siteName: "ArcCoven",
+    title: "ArcCoven - AI Agent Governance & Payment Control",
     description: "Governance and visibility layer for AI agents that spend money autonomously on Arc blockchain",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Warden - AI Agent Governance Platform",
+        alt: "ArcCoven - AI Agent Governance Platform",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Warden - AI Agent Governance & Payment Control",
+    title: "ArcCoven - AI Agent Governance & Payment Control",
     description: "Governance and visibility layer for AI agents that spend money autonomously on Arc blockchain",
     images: ["/og-image.png"],
-    creator: "@warden_dev",
   },
   robots: {
     index: true,

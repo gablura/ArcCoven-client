@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { formatUsdc, shortenAddress, timeAgo } from "@/lib/format";
-import type { AuditEvent } from "@/lib/warden-api";
+import type { AuditEvent } from "@/lib/arccoven-api";
 
 interface RecentActivityProps {
   events: AuditEvent[];

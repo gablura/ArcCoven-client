@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Why Warden exists, what it solves, and the principles behind its design.",
+  description: "Why ArcCoven exists, what it solves, and the principles behind its design.",
 };
 
 const PRINCIPLES = [
@@ -10,7 +10,7 @@ const PRINCIPLES = [
     number: "01",
     title: "Non-custodial first",
     description:
-      "Warden never holds agent funds. If Warden disappears tomorrow, every agent still has their money. This is not a feature — it is the only acceptable architecture for a system that governs real spending.",
+      "ArcCoven never holds agent funds. If ArcCoven disappears tomorrow, every agent still has their money. This is not a feature — it is the only acceptable architecture for a system that governs real spending.",
   },
   {
     number: "02",
@@ -22,13 +22,13 @@ const PRINCIPLES = [
     number: "03",
     title: "Audit everything",
     description:
-      "Every decision is recorded — approved, blocked, escalated, rejected. Not just the outcome, but who made the call, when, and under what policy. If it happened in Warden, there is a record of it.",
+      "Every decision is recorded — approved, blocked, escalated, rejected. Not just the outcome, but who made the call, when, and under what policy. If it happened in ArcCoven, there is a record of it.",
   },
   {
     number: "04",
     title: "Human in the loop",
     description:
-      "Autonomous agents are powerful, but spending real money requires oversight. Warden's approval workflows ensure that high-value or high-risk transactions get human review before any funds move.",
+      "Autonomous agents are powerful, but spending real money requires oversight. ArcCoven's approval workflows ensure that high-value or high-risk transactions get human review before any funds move.",
   },
 ];
 
@@ -57,7 +57,7 @@ export default function AboutPage() {
             that move money
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-foreground-secondary sm:text-base">
-            Warden is the governance and visibility layer for AI agents that
+            ArcCoven is the governance and visibility layer for AI agents that
             move money. It exists because autonomous agents are already making
             real payments — and most teams have no way to control or even see
             what is happening.
@@ -100,7 +100,7 @@ export default function AboutPage() {
                 needs the same governance that any financial system requires.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-foreground-secondary sm:text-base">
-                Warden provides that governance layer without introducing custody
+                ArcCoven provides that governance layer without introducing custody
                 risk. Agents keep their funds. Policies are enforced on-chain.
                 Every decision is recorded. And when something goes wrong, the
                 admin can pause everything with a single click.
@@ -129,13 +129,13 @@ export default function AboutPage() {
                 Open source
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-foreground-secondary sm:text-base">
-                Warden is open source. Every smart contract, every API route,
+                ArcCoven is open source. Every smart contract, every API route,
                 every frontend component is available for inspection. Trust is
                 not a marketing claim — it is a verifiable property of the code.
               </p>
               <div className="mt-6 flex gap-3">
                 <a
-                  href="https://github.com/anomalyco/warden"
+                  href="https://github.com/gablura/ArcCoven-client"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-ghost text-xs"

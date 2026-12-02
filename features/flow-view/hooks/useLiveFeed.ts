@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useWardenClient } from "@/features/auth/useWardenClient";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
 import type { AgentSummary, FeedEvent, LiveMessage } from "../types";
 
 interface LiveFeedState {
@@ -68,7 +68,7 @@ function applyLiveMessage(prev: LiveFeedState, message: LiveMessage): LiveFeedSt
 export function useLiveFeed(initial: LiveFeedState): LiveFeedState {
   const [state, setState] = useState(initial);
   const socketRef = useRef<WebSocket | null>(null);
-  const api = useWardenClient();
+  const api = useArcCovenClient();
   const initialRef = useRef(initial);
 
   // Sync state with initial prop when it changes (e.g. after API fetch completes).

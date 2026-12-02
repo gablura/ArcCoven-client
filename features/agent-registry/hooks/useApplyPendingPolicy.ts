@@ -1,13 +1,13 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useWardenClient } from "@/features/auth/useWardenClient";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
 import { agentKeys } from "../constants/queryKeys";
 import { getApiErrorMessage } from "@/lib/handle-api-error";
 import { toast } from "@/features/toast/ToastProvider";
 
 export function useApplyPendingPolicy(orgId: string) {
-  const api = useWardenClient();
+  const api = useArcCovenClient();
   const qc = useQueryClient();
 
   return useMutation({

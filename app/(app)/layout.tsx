@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useUser, useClerk } from "@clerk/nextjs";
 import { useAuth } from "@/features/auth/useAuth";
-import { useWardenClient } from "@/features/auth/useWardenClient";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LiveIndicator } from "@/components/shared";
 
@@ -32,7 +32,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const { user: clerkUser } = useUser();
   const { signOut: clerkSignOut } = useClerk();
   const { user, signOut: apiKeySignOut } = useAuth();
-  const api = useWardenClient();
+  const api = useArcCovenClient();
 
   const [connected, setConnected] = useState(false);
 
@@ -113,7 +113,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               W
               <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-success" />
             </div>
-            <span className="text-sm font-semibold text-foreground">Warden</span>
+            <span className="text-sm font-semibold text-foreground">ArcCoven</span>
           </Link>
         </div>
 
@@ -173,7 +173,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               W
               <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-success" />
             </div>
-            <span className="text-sm font-semibold text-foreground">Warden</span>
+            <span className="text-sm font-semibold text-foreground">ArcCoven</span>
           </Link>
           <div className="flex items-center gap-2">
             <LiveIndicator connected={connected} />

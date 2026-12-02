@@ -1,11 +1,11 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { useWardenClient } from "@/features/auth/useWardenClient";
-import type { PendingPolicyView } from "@/lib/warden-api";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
+import type { PendingPolicyView } from "@/lib/arccoven-api";
 
 export function usePendingPolicy(agentAddress: string) {
-  const api = useWardenClient();
+  const api = useArcCovenClient();
   return useQuery({
     queryKey: ["policies", "pending", agentAddress],
     queryFn: () => api.getPendingPolicy(agentAddress).then((r) => r.pending),

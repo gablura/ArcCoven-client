@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ArcCoven Client
 
-## Getting Started
+Next.js dashboard for **ArcCoven**, the governance and visibility layer for AI
+agents that spend USDC autonomously on Circle's Arc chain. Humans use this
+app to register agents, set spending policies, approve or reject escalated
+payments, and read the full audit trail. The API lives in
+[ArcCoven-server](https://github.com/gablura/ArcCoven-server); the smart
+contracts (SpendGuard, PolicyRegistry, AuditLog) live in that repo under
+`contracts/`.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router) + React 19 + TypeScript
+- **Clerk** for human sign-in, organizations, and roles
+- **Circle** developer-controlled / embedded wallets
+- Server state and live updates come from the ArcCoven API over REST +
+  WebSocket (see `lib/arccoven-api.ts`)
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The API server must be running (default `http://localhost:4000`) — see the
+server repo's README for its setup.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Full list with comments in [`.env.example`](.env.example):
 
-## Learn More
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | Base URL of the ArcCoven API the browser talks to |
+| `BACKEND_URL` | Server-side base URL of the API (used by route handlers / server components) |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk publishable key for sign-in |
 
-To learn more about Next.js, take a look at the following resources:
+## Layout
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/
+├── (public)/     Landing, features, about pages
+├── (app)/        Protected dashboard: agents, approvals, audit, flow view
+└── sign-in/      Clerk sign-in
+features/         agent-registry, approval-inbox, audit-log, auth, dashboard, flow-view, landing, org
+components/       Shared UI (incl. Clerk + theme providers)
+lib/              API client (arccoven-api.ts), session helpers
+proxy.ts          Route protection (Next.js 16 proxy, formerly middleware)
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
+```bash
+npm run dev     # development server
+npm run build   # production build
+npm run start   # serve the production build
+npm run lint    # ESLint
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Branding:** the project was originally named "Warden". A few internal
+  names deliberately keep the old word — browser storage keys
+  (`warden-theme`, `warden_api_key`, `warden_user`, `warden_api_session`) —
+  because renaming them would silently reset saved themes and signed-in
+  sessions. They are tracked in the server repo's `AGENTS.md` rename
+  inventory.
+- **Decisions** are recorded as ADRs in the server repo under `docs/adr/`.

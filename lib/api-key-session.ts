@@ -11,7 +11,7 @@
 // requests through when EITHER a Clerk session OR this cookie is present.
 //
 // The cookie gates nothing sensitive: it is not a credential, it is never
-// sent to the Warden backend, and every data call verifies the real key
+// sent to the ArcCoven backend, and every data call verifies the real key
 // server-side. A forged or stale cookie at most renders the dashboard
 // shell with failing data calls before the page's own useAuth gate
 // redirects to /sign-in.

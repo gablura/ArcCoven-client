@@ -18,11 +18,11 @@ const NODE_LIMIT = 4;
  * Fetches everything the dashboard needs, scoped to the caller's
  * organization. Each request is ISR-cached for 15s with a tag, so a
  * burst of concurrent page loads shares one upstream request instead
- * of hammering warden-server — the WebSocket layer on top keeps the
+ * of hammering ArcCoven server — the WebSocket layer on top keeps the
  * page feeling live between revalidations, so 15s of staleness on
  * first paint is a non-issue.
  *
- * NOTE: warden-server's /agents, /audit, and /approvals routes don't
+ * NOTE: ArcCoven server's /agents, /audit, and /approvals routes don't
  * yet accept an organizationId filter — they return everything. This
  * function is already shaped for org-scoping (and sends the header
  * below in anticipation), but until the backend adds Organization/
@@ -40,7 +40,7 @@ export async function getFlowViewData(session: Session): Promise<FlowViewData> {
   ]);
 
   if (!agentsRes.ok || !eventsRes.ok || !approvalsRes.ok) {
-    throw new Error("Failed to load dashboard data from warden-server");
+    throw new Error("Failed to load dashboard data from ArcCoven server");
   }
 
   const [agents, events, pending]: [AgentSummary[], FeedEvent[], unknown[]] = await Promise.all([
