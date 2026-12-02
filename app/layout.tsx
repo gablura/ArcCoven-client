@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   description: "ArcCoven provides governance and visibility for AI agents that spend money autonomously. Enforce spend limits, require approvals, and maintain audit trails for agent payments on Arc blockchain.",
   keywords: ["AI agents", "blockchain governance", "payment control", "Arc blockchain", "agent spending", "audit trail", "spend limits"],
-  authors: [{ name: "ArcCoven" }],
+  authors: [{ name: "ArcCoven Team" }],
   creator: "ArcCoven",
   publisher: "ArcCoven",
   formatDetection: {
@@ -35,9 +35,11 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  metadataBase: new URL("https://warden.dev"),
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: "https://warden.dev",
     siteName: "ArcCoven",
     title: "ArcCoven - AI Agent Governance & Payment Control",
     description: "Governance and visibility layer for AI agents that spend money autonomously on Arc blockchain",
@@ -55,6 +57,7 @@ export const metadata: Metadata = {
     title: "ArcCoven - AI Agent Governance & Payment Control",
     description: "Governance and visibility layer for AI agents that spend money autonomously on Arc blockchain",
     images: ["/og-image.png"],
+    creator: "@warden_dev",
   },
   robots: {
     index: true,
