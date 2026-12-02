@@ -1,6 +1,6 @@
-import type { AuditEvent as WardenAuditEvent } from "@/lib/warden-api";
+import type { AuditEvent as ArcCovenAuditEvent } from "@/lib/arccoven-api";
 
-export type AuditEvent = WardenAuditEvent;
+export type AuditEvent = ArcCovenAuditEvent;
 
 export interface AuditPageResponse {
   data: AuditEvent[];

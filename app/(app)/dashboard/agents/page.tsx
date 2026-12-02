@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/features/auth/useAuth";
-import { useWardenClient } from "@/features/auth/useWardenClient";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
 import { FilterBar, RoleGate } from "@/components/shared";
 import { AgentTable } from "@/features/agent-registry/components/agent-table";
 import { RegisterAgentForm } from "@/features/agent-registry/components/register-agent-form";
@@ -11,7 +11,7 @@ import { useAgentRegistryPage } from "@/features/agent-registry";
 
 export default function AgentsPage() {
   const { isAuthenticated, isLoading: authLoading } = useAuth();
-  const api = useWardenClient();
+  const api = useArcCovenClient();
   const router = useRouter();
 
   const [orgId, setOrgId] = useState<string | null>(null);

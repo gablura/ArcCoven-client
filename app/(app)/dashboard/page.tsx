@@ -4,20 +4,20 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/features/auth/useAuth";
-import { useWardenClient } from "@/features/auth/useWardenClient";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
 import { OrgSelector } from "@/features/org/OrgSelector";
 import { FlowView } from "@/features/flow-view/components/FlowView";
 import { WalletCard } from "@/features/dashboard/components/WalletCard";
 import { RecentActivity } from "@/features/dashboard/components/RecentActivity";
 import { formatUsdc } from "@/lib/format";
-import type { WardenOrg, AgentView, AuditEvent, ApprovalItem } from "@/lib/warden-api";
+import type { ArcCovenOrg, AgentView, AuditEvent, ApprovalItem } from "@/lib/arccoven-api";
 import type { AgentSummary, FeedEvent } from "@/features/flow-view/types";
 
 export default function DashboardPage() {
   const { isAuthenticated, isLoading } = useAuth();
-  const api = useWardenClient();
+  const api = useArcCovenClient();
   const router = useRouter();
-  const [org, setOrg] = useState<WardenOrg | null>(null);
+  const [org, setOrg] = useState<ArcCovenOrg | null>(null);
   const [wallet, setWallet] = useState<{ address?: string | null; status?: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [agents, setAgents] = useState<AgentView[]>([]);
@@ -30,7 +30,7 @@ export default function DashboardPage() {
     }
   }, [isAuthenticated, isLoading, router]);
 
-  const handleOrgSelected = (selected: WardenOrg) => {
+  const handleOrgSelected = (selected: ArcCovenOrg) => {
     setOrg(selected);
     setLoading(false);
   };

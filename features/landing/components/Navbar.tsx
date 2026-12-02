@@ -92,7 +92,7 @@ export function Navbar() {
               W
               <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-success" />
             </div>
-            <span className="text-sm font-semibold text-foreground">Warden</span>
+            <span className="text-sm font-semibold text-foreground">ArcCoven</span>
           </Link>
 
           {/* Desktop nav */}

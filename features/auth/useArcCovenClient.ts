@@ -2,20 +2,20 @@
 
 import { useMemo } from "react";
 import { useAuth } from "./useAuth";
-import { createWardenClient, type WardenClient } from "@/lib/warden-api";
+import { createArcCovenClient, type ArcCovenClient } from "@/lib/arccoven-api";
 
 /**
- * Builds the warden-server client from the current session:
+ * Builds the ArcCoven server client from the current session:
  * Clerk sessions exchange per-org scoped tokens transparently,
  * API-key sessions pass the service key through.
  */
-export function useWardenClient(): WardenClient {
+export function useArcCovenClient(): ArcCovenClient {
   const { getToken, token: serviceToken, user } = useAuth();
   const authMethod = user?.authMethod;
 
   return useMemo(
     () =>
-      createWardenClient({
+      createArcCovenClient({
         getClerkToken: async () => {
           if (authMethod === "api_key") return null;
           return getToken();

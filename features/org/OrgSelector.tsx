@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useWardenClient } from "@/features/auth/useWardenClient";
-import type { PendingInvite, WardenOrg } from "@/lib/warden-api";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
+import type { PendingInvite, ArcCovenOrg } from "@/lib/arccoven-api";
 
 type View = "loading" | "select" | "create" | "join";
 
@@ -11,10 +11,10 @@ type View = "loading" | "select" | "create" | "join";
  * organization (become Owner) or join via an invite (invited role, Viewer
  * by default). Single-org accounts skip straight through.
  */
-export function OrgSelector({ onComplete }: { onComplete: (org: WardenOrg) => void }) {
-  const api = useWardenClient();
+export function OrgSelector({ onComplete }: { onComplete: (org: ArcCovenOrg) => void }) {
+  const api = useArcCovenClient();
   const [view, setView] = useState<View>("loading");
-  const [orgs, setOrgs] = useState<WardenOrg[]>([]);
+  const [orgs, setOrgs] = useState<ArcCovenOrg[]>([]);
   const [invites, setInvites] = useState<PendingInvite[]>([]);
   const [name, setName] = useState("");
   const [tokenInput, setTokenInput] = useState("");

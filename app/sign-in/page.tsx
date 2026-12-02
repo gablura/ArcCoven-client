@@ -56,7 +56,7 @@ export default function SignInPage() {
             <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full bg-success" />
           </div>
           <h1 className="text-2xl font-semibold text-foreground">
-            Welcome to Warden
+            Welcome to ArcCoven
           </h1>
           <p className="mt-2 text-center text-sm text-foreground-secondary">
             {mode === "google"

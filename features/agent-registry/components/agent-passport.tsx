@@ -9,7 +9,7 @@ import type { Column } from "@/components/shared";
 import { StatusBadge } from "@/components/shared";
 import { formatUsdc, shortenAddress } from "@/lib/format";
 import type { AllowlistEntry } from "../types";
-import type { PendingPolicyView } from "@/lib/warden-api";
+import type { PendingPolicyView } from "@/lib/arccoven-api";
 import { usePendingPolicy } from "../hooks";
 
 interface PaymentRow {

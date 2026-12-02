@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { RoleGate, ConfirmInline } from "@/components/shared";
-import type { PendingPolicyView } from "@/lib/warden-api";
+import type { PendingPolicyView } from "@/lib/arccoven-api";
 
 interface PolicyEditorProps {
   agent: {

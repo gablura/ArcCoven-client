@@ -11,7 +11,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Features",
-  description: "Everything Warden provides to govern AI agent spending — policy engine, approval workflows, non-custodial settlement, audit trails, real-time monitoring, and emergency controls.",
+  description: "Everything ArcCoven provides to govern AI agent spending — policy engine, approval workflows, non-custodial settlement, audit trails, real-time monitoring, and emergency controls.",
 };
 
 const FEATURES = [
@@ -34,7 +34,7 @@ const FEATURES = [
     number: "02",
     title: "Approval Workflows",
     description:
-      "When an agent hits its limits, payments escalate to human approvers. Warden detects collisions before gas is spent — if two pending requests would together exceed the daily cap, the second one is flagged.",
+      "When an agent hits its limits, payments escalate to human approvers. ArcCoven detects collisions before gas is spent — if two pending requests would together exceed the daily cap, the second one is flagged.",
     details: [
       "Multi-tier escalation with configurable thresholds",
       "Collision detection: know before you approve",
@@ -50,7 +50,7 @@ const FEATURES = [
     number: "03",
     title: "Non-Custodial Settlement",
     description:
-      "Warden never holds agent funds. SpendGuard is granted a USDC allowance and pulls approved amounts directly from agent wallets. Nothing is ever pooled, escrowed, or custodied.",
+      "ArcCoven never holds agent funds. SpendGuard is granted a USDC allowance and pulls approved amounts directly from agent wallets. Nothing is ever pooled, escrowed, or custodied.",
     details: [
       "Agents keep full custody of their funds",
       "SpendGuard pulls only what is explicitly approved",

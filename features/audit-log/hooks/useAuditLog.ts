@@ -1,7 +1,7 @@
 "use client";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { useWardenClient } from "@/features/auth/useWardenClient";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
 import { auditKeys } from "../constants/queryKeys";
 import type { AuditEvent, AuditPageResponse } from "../types";
 
@@ -14,7 +14,7 @@ interface UseAuditLogOpts {
 }
 
 export function useAuditLog({ orgId, agent, from, to, limit = 25 }: UseAuditLogOpts) {
-  const api = useWardenClient();
+  const api = useArcCovenClient();
 
   return useInfiniteQuery({
     queryKey: [...auditKeys.pages(orgId), { agent, from, to }],

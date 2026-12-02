@@ -6,7 +6,7 @@ export function Cta() {
           Start governing agent spending today
         </h2>
         <p className="mx-auto mt-3 max-w-lg text-sm text-foreground-secondary sm:text-base">
-          Deploy Warden in minutes. Set policies per agent, require approvals
+          Deploy ArcCoven in minutes. Set policies per agent, require approvals
           for high-value transactions, and get a complete audit trail from day
           one.
         </p>
@@ -15,7 +15,7 @@ export function Cta() {
             Open Dashboard
           </a>
           <a
-            href="https://github.com/anomalyco/warden"
+            href="https://github.com/gablura/ArcCoven-client"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-ghost px-6 py-2.5"

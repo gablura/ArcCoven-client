@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { useWardenClient } from "@/features/auth/useWardenClient";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
 
 interface WalletCardProps {
   address: string | null | undefined;
@@ -59,7 +59,7 @@ export function WalletCard({ address, status, orgId }: WalletCardProps) {
   const [copied, setCopied] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState<string | null>(null);
-  const api = useWardenClient();
+  const api = useArcCovenClient();
 
   const config = statusConfig(status);
   const displayAddress = address ? shortAddress(address) : "No wallet";

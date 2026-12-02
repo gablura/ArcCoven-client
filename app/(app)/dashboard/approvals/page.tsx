@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/features/auth/useAuth";
-import { useWardenClient } from "@/features/auth/useWardenClient";
-import { WardenApiError } from "@/lib/warden-api";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
+import { ArcCovenApiError } from "@/lib/arccoven-api";
 import { EmptyState } from "@/components/shared";
 import { ApprovalCard } from "@/features/approval-inbox/components/approval-card";
 import { useApprovalQueue } from "@/features/approval-inbox/hooks/useApprovalQueue";
@@ -14,7 +14,7 @@ import { useLiveApprovals } from "@/features/approval-inbox/hooks/useLiveApprova
 import { approvalKeys } from "@/features/approval-inbox/constants/queryKeys";
 
 function explainError(err: unknown): string {
-  if (err instanceof WardenApiError) {
+  if (err instanceof ArcCovenApiError) {
     if (err.status === 403 && err.code === "onchain_grant_missing") {
       return "Your wallet has no on-chain approver grant yet — ask an admin to sync approvers.";
     }
@@ -32,7 +32,7 @@ function explainError(err: unknown): string {
 
 export default function ApprovalsPage() {
   const { isAuthenticated, isLoading: authLoading } = useAuth();
-  const api = useWardenClient();
+  const api = useArcCovenClient();
   const router = useRouter();
   const qc = useQueryClient();
 

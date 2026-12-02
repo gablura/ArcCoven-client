@@ -1,6 +1,6 @@
 "use client";
 
-// Typed client for warden-server implementing the §6 session flow:
+// Typed client for ArcCoven server implementing the §6 session flow:
 //
 // - Human (Clerk) mode: the Clerk JWT is exchanged per org for a
 //   short-lived scoped token (POST /auth/token, cached to expiry) and sent
@@ -13,7 +13,7 @@
 
 import type { AgentRecord, AgentPayment } from "@/features/agent-registry/types";
 
-export interface WardenOrg {
+export interface ArcCovenOrg {
   id: string;
   name: string;
   slug: string;
@@ -23,7 +23,7 @@ export interface WardenOrg {
 }
 
 export interface MembershipView {
-  org: WardenOrg;
+  org: ArcCovenOrg;
   role: string;
 }
 
@@ -135,12 +135,12 @@ export interface DecisionResult {
   correlationId?: string;
 }
 
-export class WardenApiError extends Error {
+export class ArcCovenApiError extends Error {
   readonly status: number;
   readonly code?: string;
   constructor(status: number, code: string | undefined, message: string) {
     super(message);
-    this.name = "WardenApiError";
+    this.name = "ArcCovenApiError";
     this.status = status;
     this.code = code;
   }
@@ -155,7 +155,7 @@ interface ClientOpts {
 
 const SCOPED_SKEW_MS = 30_000;
 
-export function createWardenClient(opts: ClientOpts) {
+export function createArcCovenClient(opts: ClientOpts) {
   const apiUrl = opts.apiUrl ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
   // Scoped-token cache per org: Clerk JWT in, 15-min token out.
   const scopedCache = new Map<string, { token: string; expMs: number }>();
@@ -168,7 +168,7 @@ export function createWardenClient(opts: ClientOpts) {
       headers.set("x-api-key", serviceKey);
     } else {
       const clerkToken = await opts.getClerkToken();
-      if (!clerkToken) throw new WardenApiError(401, "missing_token", "Not signed in");
+      if (!clerkToken) throw new ArcCovenApiError(401, "missing_token", "Not signed in");
       if (orgId) {
         headers.set("Authorization", `Bearer ${await scopedToken(orgId, clerkToken)}`);
       } else {
@@ -179,7 +179,7 @@ export function createWardenClient(opts: ClientOpts) {
     const res = await fetch(`${apiUrl}${path}`, { ...init, headers });
     if (!res.ok) {
       const body = (await res.json().catch(() => ({}))) as { error?: string; message?: string };
-      throw new WardenApiError(res.status, body.error, body.message ?? body.error ?? `Request failed: ${res.status}`);
+      throw new ArcCovenApiError(res.status, body.error, body.message ?? body.error ?? `Request failed: ${res.status}`);
     }
     if (res.status === 204) return undefined as T;
     return (await res.json()) as T;
@@ -197,7 +197,7 @@ export function createWardenClient(opts: ClientOpts) {
     });
     if (!res.ok) {
       const body = (await res.json().catch(() => ({}))) as { error?: string; message?: string };
-      throw new WardenApiError(res.status, body.error, body.message ?? "Token exchange failed");
+      throw new ArcCovenApiError(res.status, body.error, body.message ?? "Token exchange failed");
     }
     const data = (await res.json()) as { token: string; expiresAt: string };
     scopedCache.set(orgId, { token: data.token, expMs: new Date(data.expiresAt).getTime() });
@@ -216,12 +216,12 @@ export function createWardenClient(opts: ClientOpts) {
     retryWallet(): Promise<{ walletAddress: string | null; walletId: string | null; status: string }> {
       return request("/auth/me/wallet", { method: "POST" });
     },
-    async listOrgs(): Promise<WardenOrg[]> {
-      const res = await request<{ data: WardenOrg[] }>("/auth/orgs");
+    async listOrgs(): Promise<ArcCovenOrg[]> {
+      const res = await request<{ data: ArcCovenOrg[] }>("/auth/orgs");
       return res.data;
     },
-    createOrg(name: string): Promise<WardenOrg & { role: string }> {
-      return request<WardenOrg & { role: string }>("/auth/orgs", {
+    createOrg(name: string): Promise<ArcCovenOrg & { role: string }> {
+      return request<ArcCovenOrg & { role: string }>("/auth/orgs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name }),
@@ -231,7 +231,7 @@ export function createWardenClient(opts: ClientOpts) {
       const res = await request<{ data: PendingInvite[] }>("/auth/invites/pending");
       return res.data;
     },
-    acceptInvite(token: string): Promise<{ organization: WardenOrg; role: string }> {
+    acceptInvite(token: string): Promise<{ organization: ArcCovenOrg; role: string }> {
       return request(`/auth/invites/${encodeURIComponent(token)}/accept`, { method: "POST" });
     },
     listApprovals(orgId: string): Promise<ApprovalsResponse> {
@@ -329,4 +329,4 @@ export function createWardenClient(opts: ClientOpts) {
   };
 }
 
-export type WardenClient = ReturnType<typeof createWardenClient>;
+export type ArcCovenClient = ReturnType<typeof createArcCovenClient>;

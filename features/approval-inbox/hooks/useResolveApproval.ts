@@ -1,14 +1,14 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useWardenClient } from "@/features/auth/useWardenClient";
+import { useArcCovenClient } from "@/features/auth/useArcCovenClient";
 import { approvalKeys } from "../constants/queryKeys";
 import { getApiErrorMessage } from "@/lib/handle-api-error";
 import { toast } from "@/features/toast/ToastProvider";
 import type { ApprovalItem } from "../types";
 
 export function useResolveApproval(orgId: string) {
-  const api = useWardenClient();
+  const api = useArcCovenClient();
   const qc = useQueryClient();
 
   return useMutation({

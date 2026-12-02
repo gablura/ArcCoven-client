@@ -8,7 +8,7 @@ const PRODUCT_LINKS = [
 const RESOURCE_LINKS: { href: string; label: string; external?: boolean }[] = [
   { href: "/features", label: "Features" },
   { href: "/about", label: "About" },
-  { href: "https://github.com/anomalyco/warden", label: "GitHub", external: true },
+  { href: "https://github.com/gablura/ArcCoven-client", label: "GitHub", external: true },
 ];
 
 const LEGAL_LINKS = [
@@ -28,7 +28,7 @@ export function Footer() {
                 W
                 <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-success" />
               </div>
-              <span className="text-sm font-semibold text-foreground">Warden</span>
+              <span className="text-sm font-semibold text-foreground">ArcCoven</span>
             </div>
             <p className="mt-3 max-w-xs text-xs leading-relaxed text-foreground-secondary">
               Governance and visibility for AI agents that move money. Enforce
@@ -103,11 +103,11 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-center gap-3 border-t border-border pt-6 sm:flex-row sm:justify-between">
           <p className="text-xs text-foreground-muted">
-            &copy; {new Date().getFullYear()} Warden. All rights reserved.
+            &copy; {new Date().getFullYear()} ArcCoven. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/anomalyco/warden"
+              href="https://github.com/gablura/ArcCoven-client"
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground-muted transition-colors hover:text-foreground"
